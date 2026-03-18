@@ -1,0 +1,1808 @@
+{
+  "info": {
+    "_postman_id": "3da03bcd-05af-4e48-9f45-beed33c3bf57",
+    "name": "Book Catalog API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "14367020"
+  },
+  "item": [
+    {
+      "name": "Authors",
+      "item": [
+        {
+          "name": "Get All Authors",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/authors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Authors",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/authors",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:46:09 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 1,\n                \"name\": \"J.K. Rowling\",\n                \"bio\": \"Penulis asal Inggris.\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            },\n            {\n                \"id\": 2,\n                \"name\": \"Antoine de Saint-Exupéry\",\n                \"bio\": \"Penulis asal Prancis.\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            },\n            {\n                \"id\": 3,\n                \"name\": \"J.R.R. Tolkein\",\n                \"bio\": \"Penulis asal Inggris.\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/authors?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"http://localhost:8000/api/authors?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/authors?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"http://localhost:8000/api/authors\",\n        \"per_page\": 10,\n        \"prev_page_url\": null,\n        \"to\": 3,\n        \"total\": 3\n    }\n}"
+            },
+            {
+              "name": "Get All Authors (Filter & Sort)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/authors?sort_by=name&sort_order=asc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors"
+                  ],
+                  "query": [
+                    {
+                      "key": "sort_by",
+                      "value": "name",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sort_order",
+                      "value": "asc",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 15:59:33 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 4,\n                \"name\": \"Agatha Christie\",\n                \"bio\": \"Penulis novel misteri asal Inggris.\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 12,\n                \"name\": \"Andrea Hirata\",\n                \"bio\": \"Penulis novel asal Indonesia.\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 2,\n                \"name\": \"Antoine de Saint-Exupéry\",\n                \"bio\": \"Penulis asal Prancis.\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 9,\n                \"name\": \"Ernest Hemingway\",\n                \"bio\": \"Penulis novel dan cerpen asal Amerika Serikat.\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 5,\n                \"name\": \"George Orwell\",\n                \"bio\": \"Penulis dan jurnalis asal Inggris.\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/authors?page=1\",\n        \"from\": 1,\n        \"last_page\": 3,\n        \"last_page_url\": \"http://localhost:8000/api/authors?page=3\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/authors?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": \"http://localhost:8000/api/authors?page=2\",\n                \"label\": \"2\",\n                \"page\": 2,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/authors?page=3\",\n                \"label\": \"3\",\n                \"page\": 3,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/authors?page=2\",\n                \"label\": \"Next &raquo;\",\n                \"page\": 2,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": \"http://localhost:8000/api/authors?page=2\",\n        \"path\": \"http://localhost:8000/api/authors\",\n        \"per_page\": 5,\n        \"prev_page_url\": null,\n        \"to\": 5,\n        \"total\": 13\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Authors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/authors",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Authors",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/authors",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:51:10 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Author created successfully\",\n    \"data\": {\n        \"name\": \"Andrea Hirata\",\n        \"bio\": \"Penulis novel Laskar Pelangi.\",\n        \"updated_at\": \"2026-03-18T07:51:10.000000Z\",\n        \"created_at\": \"2026-03-18T07:51:10.000000Z\",\n        \"id\": 4\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Detail Authors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/authors/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Detail Authors",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8000/api/authors/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:53:53 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"id\": 3,\n        \"name\": \"J.R.R. Tolkein\",\n        \"bio\": \"Penulis asal Inggris.\",\n        \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n        \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Authors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Andrea Hirata (Updated)\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/authors/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Authors",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Andrea Hirata (Updated)\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/authors/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:54:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"id\": 3,\n        \"name\": \"J.R.R. Tolkein\",\n        \"bio\": \"Penulis asal Inggris.\",\n        \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n        \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Authors",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "http://localhost:8000/api/authors/3",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "authors",
+                "3"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Authors",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "url": {
+                  "raw": "http://localhost:8000/api/authors/3",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "authors",
+                    "3"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:02:50 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Author deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Publisher",
+      "item": [
+        {
+          "name": "Get All Publisher",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/publishers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "publishers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Publisher",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:09:36 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 1,\n                \"name\": \"Bloomsbury\",\n                \"address\": \"London, UK\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            },\n            {\n                \"id\": 2,\n                \"name\": \"Reynal & Hitchcock\",\n                \"address\": \"New York, Amerika Serikat\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            },\n            {\n                \"id\": 3,\n                \"name\": \"George Allen & Unwin\",\n                \"address\": \"London, UK\",\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/publishers?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"http://localhost:8000/api/publishers?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/publishers?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"http://localhost:8000/api/publishers\",\n        \"per_page\": 10,\n        \"prev_page_url\": null,\n        \"to\": 3,\n        \"total\": 3\n    }\n}"
+            },
+            {
+              "name": "Get All Publisher (Filter & Sort)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers?sort_by=name&sort_order=asc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers"
+                  ],
+                  "query": [
+                    {
+                      "key": "sort_by",
+                      "value": "name",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sort_order",
+                      "value": "asc",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 16:00:20 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 1,\n                \"name\": \"Bloomsbury\",\n                \"address\": \"London, UK\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 3,\n                \"name\": \"George Allen & Unwin\",\n                \"address\": \"London, UK\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 9,\n                \"name\": \"Gramedia Pustaka Utama\",\n                \"address\": \"Jakarta, Indonesia\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 8,\n                \"name\": \"Hachette Livre\",\n                \"address\": \"Paris, Prancis\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            },\n            {\n                \"id\": 5,\n                \"name\": \"HarperCollins\",\n                \"address\": \"New York, Amerika Serikat\",\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/publishers?page=1\",\n        \"from\": 1,\n        \"last_page\": 3,\n        \"last_page_url\": \"http://localhost:8000/api/publishers?page=3\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/publishers?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": \"http://localhost:8000/api/publishers?page=2\",\n                \"label\": \"2\",\n                \"page\": 2,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/publishers?page=3\",\n                \"label\": \"3\",\n                \"page\": 3,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/publishers?page=2\",\n                \"label\": \"Next &raquo;\",\n                \"page\": 2,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": \"http://localhost:8000/api/publishers?page=2\",\n        \"path\": \"http://localhost:8000/api/publishers\",\n        \"per_page\": 5,\n        \"prev_page_url\": null,\n        \"to\": 5,\n        \"total\": 13\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Publisher",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n   \"name\": \"Bloomsbury\",\r\n        \"address\": \"London, UK\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/publishers",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "publishers"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Create Publisher",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n   \"name\": \"Bloomsbury\",\r\n        \"address\": \"London, UK\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:11:12 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Publisher created successfully\",\n    \"data\": {\n        \"name\": \"Bloomsbury\",\n        \"address\": \"London, UK\",\n        \"updated_at\": \"2026-03-18T08:11:12.000000Z\",\n        \"created_at\": \"2026-03-18T08:11:12.000000Z\",\n        \"id\": 4\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Detail Publisher",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}"
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/publishers/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "publishers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Detail Publisher",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Andrea Hirata\",\r\n    \"bio\": \"Penulis novel Laskar Pelangi.\"\r\n}"
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:11:56 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"id\": 2,\n        \"name\": \"Reynal & Hitchcock\",\n        \"address\": \"New York, Amerika Serikat\",\n        \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n        \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Publisher",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"name\": \"Reynal & Hitchcock (Update)\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/publishers/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "publishers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Publisher",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"Reynal & Hitchcock (Update)\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:14:34 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Publisher updated successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"name\": \"Reynal & Hitchcock (Update)\",\n        \"address\": \"New York, Amerika Serikat\",\n        \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n        \"updated_at\": \"2026-03-18T08:14:34.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Publisher",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/publishers/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "publishers",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Publisher",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/publishers/7",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "publishers",
+                    "7"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 16:53:35 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"success\": true,\n    \"message\": \"Publisher deleted successfully\",\n    \"data\": null\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Book",
+      "item": [
+        {
+          "name": "Get All Books",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/books",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "books"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get All Books",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/books",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "books"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:21:50 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 1,\n                \"title\": \"harry potter and the chamber of secrets\",\n                \"author_id\": 1,\n                \"publisher_id\": 1,\n                \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"updated_at\": \"2026-03-18T06:52:01.000000Z\",\n                \"author\": {\n                    \"id\": 1,\n                    \"name\": \"J.K. Rowling\",\n                    \"bio\": \"Penulis asal Inggris.\",\n                    \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                    \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 1,\n                    \"name\": \"Bloomsbury\",\n                    \"address\": \"London, UK\",\n                    \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n                    \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n                }\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/books?page=1\",\n        \"from\": 1,\n        \"last_page\": 1,\n        \"last_page_url\": \"http://localhost:8000/api/books?page=1\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/books?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": null,\n                \"label\": \"Next &raquo;\",\n                \"page\": null,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": null,\n        \"path\": \"http://localhost:8000/api/books\",\n        \"per_page\": 10,\n        \"prev_page_url\": null,\n        \"to\": 1,\n        \"total\": 1\n    }\n}"
+            },
+            {
+              "name": "Get All Books (Filter & Sort)",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/books?sort_by=title&sort_order=asc",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "books"
+                  ],
+                  "query": [
+                    {
+                      "key": "sort_by",
+                      "value": "title",
+                      "type": "text"
+                    },
+                    {
+                      "key": "sort_order",
+                      "value": "asc",
+                      "type": "text"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 15:58:15 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"current_page\": 1,\n        \"data\": [\n            {\n                \"id\": 8,\n                \"title\": \"1984\",\n                \"author_id\": 5,\n                \"publisher_id\": 5,\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"author\": {\n                    \"id\": 5,\n                    \"name\": \"George Orwell\",\n                    \"bio\": \"Penulis dan jurnalis asal Inggris.\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 5,\n                    \"name\": \"HarperCollins\",\n                    \"address\": \"New York, Amerika Serikat\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                }\n            },\n            {\n                \"id\": 10,\n                \"title\": \"Adventures of Huckleberry Finn\",\n                \"author_id\": 7,\n                \"publisher_id\": 7,\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"author\": {\n                    \"id\": 7,\n                    \"name\": \"Mark Twain\",\n                    \"bio\": \"Penulis dan humoris asal Amerika Serikat.\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 7,\n                    \"name\": \"Simon & Schuster\",\n                    \"address\": \"New York, Amerika Serikat\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                }\n            },\n            {\n                \"id\": 16,\n                \"title\": \"Bumi Manusia\",\n                \"author_id\": 13,\n                \"publisher_id\": 13,\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"author\": {\n                    \"id\": 13,\n                    \"name\": \"Pramoedya Ananta Toer\",\n                    \"bio\": \"Sastrawan dan novelis asal Indonesia.\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 13,\n                    \"name\": \"Oxford University Press\",\n                    \"address\": \"Oxford, UK\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                }\n            },\n            {\n                \"id\": 1,\n                \"title\": \"harry potter and the chamber of secrets\",\n                \"author_id\": 1,\n                \"publisher_id\": 1,\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"author\": {\n                    \"id\": 1,\n                    \"name\": \"J.K. Rowling\",\n                    \"bio\": \"Penulis asal Inggris.\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 1,\n                    \"name\": \"Bloomsbury\",\n                    \"address\": \"London, UK\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                }\n            },\n            {\n                \"id\": 4,\n                \"title\": \"Harry Potter and the Prisoner of Azkaban\",\n                \"author_id\": 1,\n                \"publisher_id\": 1,\n                \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"updated_at\": \"2026-03-18T15:31:04.000000Z\",\n                \"author\": {\n                    \"id\": 1,\n                    \"name\": \"J.K. Rowling\",\n                    \"bio\": \"Penulis asal Inggris.\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                },\n                \"publisher\": {\n                    \"id\": 1,\n                    \"name\": \"Bloomsbury\",\n                    \"address\": \"London, UK\",\n                    \"created_at\": \"2026-03-18T15:31:04.000000Z\",\n                    \"updated_at\": \"2026-03-18T15:31:04.000000Z\"\n                }\n            }\n        ],\n        \"first_page_url\": \"http://localhost:8000/api/books?page=1\",\n        \"from\": 1,\n        \"last_page\": 3,\n        \"last_page_url\": \"http://localhost:8000/api/books?page=3\",\n        \"links\": [\n            {\n                \"url\": null,\n                \"label\": \"&laquo; Previous\",\n                \"page\": null,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/books?page=1\",\n                \"label\": \"1\",\n                \"page\": 1,\n                \"active\": true\n            },\n            {\n                \"url\": \"http://localhost:8000/api/books?page=2\",\n                \"label\": \"2\",\n                \"page\": 2,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/books?page=3\",\n                \"label\": \"3\",\n                \"page\": 3,\n                \"active\": false\n            },\n            {\n                \"url\": \"http://localhost:8000/api/books?page=2\",\n                \"label\": \"Next &raquo;\",\n                \"page\": 2,\n                \"active\": false\n            }\n        ],\n        \"next_page_url\": \"http://localhost:8000/api/books?page=2\",\n        \"path\": \"http://localhost:8000/api/books\",\n        \"per_page\": 5,\n        \"prev_page_url\": null,\n        \"to\": 5,\n        \"total\": 15\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Books",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "PUT",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"title\": \"The Little Prince (Update)\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/books/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Update Books",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"title\": \"The Little Prince (Update)\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/books/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "books",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:27:02 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Book updated successfully\",\n    \"data\": {\n        \"id\": 2,\n        \"title\": \"The Little Prince (Update)\",\n        \"author_id\": 2,\n        \"publisher_id\": 2,\n        \"created_at\": \"2026-03-18T08:26:08.000000Z\",\n        \"updated_at\": \"2026-03-18T08:27:02.000000Z\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Get Detail Books",
+          "protocolProfileBehavior": {
+            "disableBodyPruning": true
+          },
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "GET",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/books/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Get Detail Books",
+              "originalRequest": {
+                "method": "GET",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/books/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "books",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:27:48 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"data\": {\n        \"id\": 2,\n        \"title\": \"The Little Prince (Update)\",\n        \"author_id\": 2,\n        \"publisher_id\": 2,\n        \"created_at\": \"2026-03-18T08:26:08.000000Z\",\n        \"updated_at\": \"2026-03-18T08:27:02.000000Z\",\n        \"author\": {\n            \"id\": 2,\n            \"name\": \"Antoine de Saint-Exupéry\",\n            \"bio\": \"Penulis asal Prancis.\",\n            \"created_at\": \"2026-03-18T08:26:08.000000Z\",\n            \"updated_at\": \"2026-03-18T08:26:08.000000Z\"\n        },\n        \"publisher\": {\n            \"id\": 2,\n            \"name\": \"Reynal & Hitchcock\",\n            \"address\": \"New York, Amerika Serikat\",\n            \"created_at\": \"2026-03-18T08:26:08.000000Z\",\n            \"updated_at\": \"2026-03-18T08:26:08.000000Z\"\n        }\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Books",
+          "request": {
+            "auth": {
+              "type": "bearer",
+              "bearer": [
+                {
+                  "key": "token",
+                  "value": "{{jwt_token}}",
+                  "type": "string"
+                }
+              ]
+            },
+            "method": "DELETE",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": ""
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/books/2",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "books",
+                "2"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Delete Books",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": ""
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/books/2",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "books",
+                    "2"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 08:28:37 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"status\": \"success\",\n    \"message\": \"Book deleted successfully\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": [
+            {
+              "name": "Register",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"name\": \"User Coba\",\r\n    \"email\": \"usercoba@test.com\",\r\n    \"password\": \"passwordrahasia\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/register",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "register"
+                  ]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:32:45 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"User successfully registered\",\n    \"user\": {\n        \"name\": \"User Coba\",\n        \"email\": \"usercoba@test.com\",\n        \"updated_at\": \"2026-03-18T07:32:45.000000Z\",\n        \"created_at\": \"2026-03-18T07:32:45.000000Z\",\n        \"id\": 2\n    },\n    \"authorization\": {\n        \"token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL3JlZ2lzdGVyIiwiaWF0IjoxNzczODE5MTY1LCJleHAiOjE3NzM4MjI3NjUsIm5iZiI6MTc3MzgxOTE2NSwianRpIjoicDRuRWhJOTFWMXp3NUNiVSIsInN1YiI6IjIiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.BrLLeIR-P7Nmssrx432_OnNRJPBjRiU168P7uzqCyYg\",\n        \"type\": \"bearer\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "exec": [
+                  "// Memastikan request berhasil (status 200 OK)\r",
+                  "if (pm.response.code === 200) {\r",
+                  "    // Mengambil data JSON dari respons\r",
+                  "    var jsonData = pm.response.json();\r",
+                  "    \r",
+                  "    // Mengekstrak token dari path JSON: authorization.token\r",
+                  "    var token = jsonData.authorization.token;\r",
+                  "    \r",
+                  "    // Menyimpan token ke dalam Global Variable bernama \"jwt_token\"\r",
+                  "    pm.globals.set(\"jwt_token\", token);\r",
+                  "    \r",
+                  "    // Memunculkan pesan sukses di console Postman\r",
+                  "    console.log(\"Token berhasil ditangkap dan disimpan: \" + token);\r",
+                  "}"
+                ],
+                "type": "text/javascript",
+                "packages": {},
+                "requests": {}
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"email\": \"usercoba@test.com\",\r\n    \"password\": \"passwordrahasia\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "http://localhost:8000/api/login",
+              "protocol": "http",
+              "host": [
+                "localhost"
+              ],
+              "port": "8000",
+              "path": [
+                "api",
+                "login"
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "Login",
+              "originalRequest": {
+                "method": "POST",
+                "header": [],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\r\n    \"email\": \"admin@gmail.com\",\r\n    \"password\": \"password123\"\r\n}",
+                  "options": {
+                    "raw": {
+                      "language": "json"
+                    }
+                  }
+                },
+                "url": {
+                  "raw": "http://localhost:8000/api/login",
+                  "protocol": "http",
+                  "host": [
+                    "localhost"
+                  ],
+                  "port": "8000",
+                  "path": [
+                    "api",
+                    "login"
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "_postman_previewlanguage": null,
+              "header": [
+                {
+                  "key": "Host",
+                  "value": "localhost:8000"
+                },
+                {
+                  "key": "Connection",
+                  "value": "close"
+                },
+                {
+                  "key": "X-Powered-By",
+                  "value": "PHP/8.3.29"
+                },
+                {
+                  "key": "Cache-Control",
+                  "value": "no-cache, private"
+                },
+                {
+                  "key": "Date",
+                  "value": "Wed, 18 Mar 2026 07:31:07 GMT"
+                },
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Access-Control-Allow-Origin",
+                  "value": "*"
+                }
+              ],
+              "cookie": [],
+              "body": "{\n    \"message\": \"Login successful\",\n    \"user\": {\n        \"id\": 1,\n        \"name\": \"Admin\",\n        \"email\": \"admin@gmail.com\",\n        \"email_verified_at\": null,\n        \"created_at\": \"2026-03-18T06:52:01.000000Z\",\n        \"updated_at\": \"2026-03-18T06:52:01.000000Z\"\n    },\n    \"authorization\": {\n        \"token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vbG9jYWxob3N0OjgwMDAvYXBpL2xvZ2luIiwiaWF0IjoxNzczODE5MDY3LCJleHAiOjE3NzM4MjI2NjcsIm5iZiI6MTc3MzgxOTA2NywianRpIjoicGh2OXNtR1h0NXBUcnppcSIsInN1YiI6IjEiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3In0.bwizXiPON6mDQtKx0763o5T7yuuLRBc1WjaDnmesuyA\",\n        \"type\": \"bearer\"\n    }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "GET",
+            "header": []
+          },
+          "response": []
+        }
+      ]
+    }
+  ]
+}
