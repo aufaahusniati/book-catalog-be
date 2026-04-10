@@ -8,118 +8,173 @@ use Illuminate\Support\Facades\Validator;
 
 class AuthorController extends Controller
 {
-    // READ ALL (Pagination & Filtering)
     public function index(Request $request)
     {
-        $query = \App\Models\Author::query();
+        try {
+            $query = \App\Models\Author::query();
 
-        // Filter
-        if ($request->filled('search')) {
-            $query->where('name', 'like', '%' . $request->search . '%')
-                ->orWhere('bio', 'like', '%' . $request->search . '%');
+            // Filter
+            if ($request->filled('search')) {
+                $query->where('name', 'like', '%' . $request->search . '%')
+                    ->orWhere('bio', 'like', '%' . $request->search . '%');
+            }
+
+            // Sorting
+            $allowedSortBy = ['id', 'name', 'created_at', 'updated_at'];
+            $sortBy = $request->get('sort_by', 'id');
+            $sortOrder = strtolower($request->get('sort_order', 'desc'));
+
+            if (!in_array($sortBy, $allowedSortBy, true)) {
+                $sortBy = 'id';
+            }
+
+            if (!in_array($sortOrder, ['asc', 'desc'], true)) {
+                $sortOrder = 'desc';
+            }
+
+            $query->orderBy($sortBy, $sortOrder);
+
+            $perPage = (int) $request->get('per_page', 5);
+            $authors = $query->paginate($perPage > 0 ? $perPage : 5);
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $authors
+            ], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error'
+            ], 500);
         }
-
-        // Sorting
-        $allowedSortBy = ['id', 'name', 'created_at', 'updated_at'];
-        $sortBy = $request->get('sort_by', 'id');
-        $sortOrder = strtolower($request->get('sort_order', 'desc'));
-
-        if (!in_array($sortBy, $allowedSortBy, true)) {
-            $sortBy = 'id';
-        }
-
-        if (!in_array($sortOrder, ['asc', 'desc'], true)) {
-            $sortOrder = 'desc';
-        }
-
-        $query->orderBy($sortBy, $sortOrder);
-
-        $perPage = (int) $request->get('per_page', 5);
-        $authors = $query->paginate($perPage > 0 ? $perPage : 5);
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $authors
-        ], 200);
     }
 
     // CREATE
     public function store(Request $request)
     {
-        $validator = Validator::make($request->all(), [
-            'name' => 'required|string|max:255',
-            'bio' => 'nullable|string',
-        ]);
+        try {
+            $validator = Validator::make($request->all(), [
+                'name' => 'required|string|max:255',
+                'bio' => 'nullable|string',
+            ]);
 
-        if ($validator->fails()) {
-            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 400);
+            if ($validator->fails()) {
+                return response()->json(['status' => 'error', 'errors' => $validator->errors()], 400);
+            }
+
+            $author = Author::create($request->all());
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Author created successfully',
+                'data' => $author
+            ], 201);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error'
+            ], 500);
         }
-
-        $author = Author::create($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Author created successfully',
-            'data' => $author
-        ], 201);
     }
 
     // READ ONE
     public function show($id)
     {
-        $author = Author::find($id);
+        try {
+            if (!ctype_digit((string) $id)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Invalid author id'
+                ], 400);
+            }
 
-        if (!$author) {
-            return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            $author = Author::find($id);
+
+            if (!$author) {
+                return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            }
+
+            return response()->json([
+                'status' => 'success',
+                'data' => $author
+            ], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error'
+            ], 500);
         }
-
-        return response()->json([
-            'status' => 'success',
-            'data' => $author
-        ], 200);
     }
 
     // UPDATE
     public function update(Request $request, $id)
     {
-        $author = Author::find($id);
+        try {
+            if (!ctype_digit((string) $id)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Invalid author id'
+                ], 400);
+            }
 
-        if (!$author) {
-            return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            $author = Author::find($id);
+
+            if (!$author) {
+                return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            }
+
+            $validator = Validator::make($request->all(), [
+                'name' => 'sometimes|required|string|max:255',
+                'bio' => 'nullable|string',
+            ]);
+
+            if ($validator->fails()) {
+                return response()->json(['status' => 'error', 'errors' => $validator->errors()], 400);
+            }
+
+            $author->update($request->all());
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Author updated successfully',
+                'data' => $author
+            ], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error'
+            ], 500);
         }
-
-        $validator = Validator::make($request->all(), [
-            'name' => 'sometimes|required|string|max:255',
-            'bio' => 'nullable|string',
-        ]);
-
-        if ($validator->fails()) {
-            return response()->json(['status' => 'error', 'errors' => $validator->errors()], 400);
-        }
-
-        $author->update($request->all());
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Author updated successfully',
-            'data' => $author
-        ], 200);
     }
 
     // DELETE
     public function destroy($id)
     {
-        $author = Author::find($id);
+        try {
+            if (!ctype_digit((string) $id)) {
+                return response()->json([
+                    'status' => 'error',
+                    'message' => 'Invalid author id'
+                ], 400);
+            }
 
-        if (!$author) {
-            return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            $author = Author::find($id);
+
+            if (!$author) {
+                return response()->json(['status' => 'error', 'message' => 'Author not found'], 404);
+            }
+
+            $author->delete();
+
+            return response()->json([
+                'status' => 'success',
+                'message' => 'Author deleted successfully'
+            ], 200);
+        } catch (\Throwable $th) {
+            return response()->json([
+                'status' => 'error',
+                'message' => 'Internal server error'
+            ], 500);
         }
-
-        $author->delete();
-
-        return response()->json([
-            'status' => 'success',
-            'message' => 'Author deleted successfully'
-        ], 200);
     }
 }
